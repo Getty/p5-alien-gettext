@@ -44,7 +44,7 @@ hazards are in `.claude/rules/alien-gettext-rules.md`.
 | Alien config in `dist.ini`, the probe/share build, tool set, `lib/Alien/`, `t/`, POD | `alien-gettext-worker` (default) |
 | Commits, `Changes`, card → done, pre-release audit | `alien-gettext-release-manager` |
 
-The agents carry their skills via `briefing.skills` (see `.claude/agents/`); the main
+The agents carry their skills via `skills:` (see `.claude/agents/`); the main
 agent delegates rather than loading them. Tickets live on the repo's `karr` board.
 
 ## Skills

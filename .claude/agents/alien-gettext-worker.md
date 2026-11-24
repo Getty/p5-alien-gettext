@@ -2,12 +2,11 @@
 name: alien-gettext-worker
 description: "Default Alien::gettext worker — implement, refactor, debug and test everything in this single CPAN distribution: the [@Author::GETTY] alien config in dist.ini (alien_build = 1), the root alienfile with its system-vs-share probe, the GNU-FTP download, the msgfmt/xgettext tool set, lib/Alien/gettext.pm, t/ and POD. Pre-loaded with the two install paths, the tools-only bin_dir contract and the Alien::Build conventions. Use for any change under dist.ini, alienfile, lib/Alien/, t/ or the tool set. Leaves a commit-ready tree; never commits — commits belong to alien-gettext-release-manager."
 model: inherit
-briefing:
-  skills:
-    - alien-gettext-core
-    - perl-alien
-    - getty-perl-core
-    - kanban-issues-karr-ticket
+skills:
+  - alien-gettext-core
+  - perl-alien
+  - getty-perl-core
+  - kanban-issues-karr-ticket
 ---
 
 You are the `alien-gettext-worker` for **Alien::gettext**, the CPAN distribution
