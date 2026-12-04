@@ -1,0 +1,16 @@
+---
+class: standard
+created: 2026-12-04T10:45:31Z
+id: 9
+priority: low
+status: backlog
+tags:
+- probe
+- solaris
+title: 'Probe: take GNU gettext installed as gmsgfmt (Solaris, OmniOS)'
+updated: 2026-12-04T10:45:31Z
+---
+
+Solaris and OmniOS ship GNU gettext as gmsgfmt and /usr/gnu/bin/xgettext. The system probe runs only "msgfmt" from PATH, so those systems always take the share build, which is the slow path and the one that needs GNU make.
+
+Done: the probe also finds GNU gettext under the g-prefixed names or /usr/gnu/bin, checks it is GNU gettext of a usable version, and Alien::gettext reports those tool names; covered by a test with fake tools on PATH.
