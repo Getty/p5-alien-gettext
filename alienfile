@@ -27,7 +27,8 @@ probe sub {
 sys {
   gather sub {
     my ($build) = @_;
-    $build->runtime_prop->{version} //= 'unknown';
+    $build->runtime_prop->{version} = 'unknown'
+      unless defined $build->runtime_prop->{version};
   };
 };
 

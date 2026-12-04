@@ -1,6 +1,8 @@
 Revision history for Alien-gettext
 
 {{$NEXT}}
+    - The alienfile parses on perl 5.8 again, so installs on perl 5.8 no
+      longer stop in Makefile.PL.
     - The share build now works on Solaris and other systems whose make
       cannot read gettext's Makefiles, by using GNU make there.
     - The share build now works on OpenBSD by finding GNU libiconv there,
