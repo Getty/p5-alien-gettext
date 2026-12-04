@@ -11,6 +11,8 @@ on 'build' => sub {
 };
 
 on 'test' => sub {
+  requires 'Path::Tiny';
   requires 'Test::Alien';
+  requires 'Test::Alien::Build';
   requires 'Test::More', '0.96';
 };

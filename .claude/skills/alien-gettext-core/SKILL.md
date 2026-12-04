@@ -52,8 +52,11 @@ The build lives in the root `alienfile` (Alien::Build). `dist.ini` only says
   `gettext-<version>.tar.gz` listed at `https://ftp.gnu.org/gnu/gettext/` is downloaded
   over https, then `configure --disable-shared && make && make install` (static internal
   libraries, so the tools run without a library search path). The last build command
-  fails loudly if any tool in `@bins` was not built. The tools land in the share dir's
-  `bin/`, which is what `bin_dir` returns.
+  fails loudly if any tool in `@bins` was not built. gettext's `po/` Makefiles use
+  `VAR != command`: the default make stays where it reads that (GNU make, BSD makes);
+  otherwise (Solaris make) the `Build::Make` plugin switches to GNU make — a `gmake` on
+  `PATH`, else `Alien::gmake`. `t/make.t` pins that choice with fake makes. The tools
+  land in the share dir's `bin/`, which is what `bin_dir` returns.
 
 **The share build needs the network** — no bundled tarball. No version is pinned and
 there is no digest (GNU publishes none next to the tarball); https is the integrity

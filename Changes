@@ -1,6 +1,8 @@
 Revision history for Alien-gettext
 
 {{$NEXT}}
+    - The share build now works on Solaris and other systems whose make
+      cannot read gettext's Makefiles, by using GNU make there.
 
 0.003     2026-11-17 04:51:12Z
     - Build on Alien::Build with an alienfile instead of the deprecated

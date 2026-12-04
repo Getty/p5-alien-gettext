@@ -1,4 +1,6 @@
 use alienfile;
+use Capture::Tiny qw( capture );
+use Path::Tiny qw( tempdir );
 
 # Alien::gettext build recipe (Alien::Build path).
 #
@@ -40,6 +42,16 @@ share {
   );
   plugin 'Extract' => 'tar.gz';
 
+  # gettext >= 0.24 writes its po/ Makefiles with the POSIX "VAR != command"
+  # assignment (its NEWS: GNU make is needed on macOS, Solaris and AIX). GNU
+  # make and the BSD makes read it; Solaris make stops with "Badly formed
+  # macro assignment". Keep the default make where it reads that, otherwise
+  # build with GNU make: a gmake on PATH, else Alien::gmake.
+  plugin 'Build::Make' => 'gmake'
+    unless make_reads_shell_assignment(
+      __PACKAGE__->meta->interpolator->interpolate('%{make}'),
+    );
+
   # Static internal libraries: the tools link libgettextsrc / libgettextlib,
   # and a shared build leaves them outside any runtime search path.
   plugin 'Build::Autoconf';
@@ -55,3 +67,13 @@ share {
   ];
 
 };
+
+# True when $make runs a makefile that sets a variable with "VAR != command".
+sub make_reads_shell_assignment {
+  my ( $make ) = @_;
+  my $dir = tempdir;
+  my $makefile = $dir->child('probe.mk');
+  $makefile->spew("PROBE != echo yes\nall:\n\ttest \"\$(PROBE)\" = yes\n");
+  my ( undef, undef, $status ) = capture { system $make, '-f', "$makefile", 'all' };
+  return $status == 0;
+}
