@@ -1,0 +1,18 @@
+---
+class: standard
+created: 2026-12-04T10:45:26Z
+id: 8
+priority: medium
+status: backlog
+tags:
+- share-build
+- macos
+title: 'macOS: share build may run with GNU Make 3.81'
+updated: 2026-12-04T10:45:26Z
+---
+
+gettext >= 0.24 writes po/ Makefiles with the POSIX "VAR != command" assignment, which GNU make supports only from 4.0. On macOS /usr/bin/make is GNU Make 3.81. The make probe in the alienfile rejects it and switches to Build::Make gmake, but that plugin and Alien::gmake accept any "GNU Make" on PATH, so a share build on macOS without a newer gmake may still run 3.81 and stop in po/.
+
+No macOS FAIL report exists yet (0.003 has none from darwin). Check in a run with GNU Make 3.81 first (a container with make 3.81 is enough), then decide: require a make that passes the probe (Alien::gmake builds 4.x), or fail early with a clear message.
+
+Done: a share build with only GNU Make 3.81 on PATH either succeeds through a newer make or stops before configure with a message naming the make version.
