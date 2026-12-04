@@ -3,11 +3,15 @@ requires 'Alien::Base', '0.038';
 on 'configure' => sub {
   requires 'Alien::Build', '1.00';
   requires 'Alien::Build::MM', '1.00';
+  requires 'Capture::Tiny';
   requires 'ExtUtils::MakeMaker', '6.52';
+  requires 'Path::Tiny';
 };
 
 on 'build' => sub {
   requires 'Alien::Build', '1.00';
+  requires 'Capture::Tiny';
+  requires 'Path::Tiny';
 };
 
 on 'test' => sub {
