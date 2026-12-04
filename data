@@ -1,0 +1,27 @@
+---
+class: standard
+completed: 2026-12-04T21:38:02Z
+created: 2026-12-04T21:26:25Z
+id: 11
+priority: high
+started: 2026-12-04T21:38:02Z
+status: done
+tags:
+- bug
+- portability
+title: alienfile parses on perl 5.8 (no //=)
+updated: 2026-12-04T21:38:02Z
+---
+
+Pre-release smoke on perl 5.8.9 (bin/smoke --remote machamp and locally; the dist declares no minimum perl, so smokers on 5.8 test it) fails in Makefile.PL:
+
+    Bad name after Download' at .../Alien-gettext-0.004/alienfile line 39.
+
+The cause is line 30 of the alienfile: `$build->runtime_prop->{version} //= 'unknown';`. perl 5.8 has no `//=`. It reads `//` as an empty pattern, and the quotes that follow get out of step until line 39.
+
+Done when:
+- The alienfile and every file in t/ and lib/ parse on perl 5.8: `//=` written out (`... = 'unknown' unless defined ...`), no other 5.10 syntax (`say`, `state`, `\K`, `\R`, named captures, `...`). Check them all and list on the card what you changed.
+- The hub runs `bin/smoke --perl 5.8 p5-alien-gettext` (share build) and the machamp 5.8.9 run. If the build itself then still needs 5.10 (Alien::Build, the share build's own perl steps), declare `requires 'perl', '5.010'` in the cpanfile instead and say why on the card.
+- Changes: one line under {{$NEXT}} for users (installs on perl 5.8 again, or the declared minimum), with no card number.
+
+Commit 28aa383. Changed: alienfile line 30 //= -> 'unless defined'; new t/perl58.t guards alienfile, t/, lib/ against //, say, state, \K, \R, named captures, ..., use 5.10+ (red before fix). Checked t/*.t and lib/Alien/gettext.pm: no other 5.10 syntax. Offline prove -lr: perl58/make/iconv ok; load.t and bin.t fail 'unable to find dist share directory' (need built dist, not my change). Not run: bin/smoke 5.8 and machamp (hub); no local perl 5.8, so whether the build itself needs 5.10 is open.
