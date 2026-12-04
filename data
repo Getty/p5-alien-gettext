@@ -1,0 +1,15 @@
+---
+class: standard
+created: 2026-12-04T10:45:37Z
+id: 10
+priority: low
+status: backlog
+tags:
+- upgrade
+title: Upgrade from a 0.002 share install leaves dying wrapper scripts
+updated: 2026-12-04T10:45:37Z
+---
+
+A 0.002 share install put msgfmt/xgettext wrapper scripts into the perl bin directory. After Alien::gettext is reinstalled as a system install, those wrappers die ("reinstalled as non-share install"). Seen on a development host.
+
+Done: decide whether the current release still installs such wrappers; if it does not, document in the POD how to remove the leftovers (or have the install remove its own stale wrappers), with a test where possible.
