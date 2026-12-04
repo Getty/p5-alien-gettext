@@ -60,11 +60,14 @@ share {
 
   # Static internal libraries: the tools link libgettextsrc / libgettextlib,
   # and a shared build leaves them outside any runtime search path.
+  # Silent rules: make prints one short line per step instead of each
+  # compiler command, so a failing step is not cut from a test report's
+  # build log (smoker reports keep the first 1000K only).
   plugin 'Build::Autoconf';
   build [
     '%{configure} --disable-shared --enable-static --disable-java'
       . ' --disable-csharp --disable-openmp --without-emacs --without-git'
-      . ' --without-cvs --disable-nls' . $iconv,
+      . ' --without-cvs --disable-nls --enable-silent-rules' . $iconv,
     # Without an iconv, make would fail deep in gettext-tools; say why now.
     sub {
       path('gettext-tools/config.h')->slurp =~ /^#define HAVE_ICONV 1$/m

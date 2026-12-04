@@ -5,6 +5,8 @@ Revision history for Alien-gettext
       cannot read gettext's Makefiles, by using GNU make there.
     - The share build now works on OpenBSD by finding GNU libiconv there,
       and reports a missing iconv up front instead of failing in make.
+    - The share build prints far less output, so a build failure is no
+      longer cut off from a test report.
 
 0.003     2026-11-17 04:51:12Z
     - Build on Alien::Build with an alienfile instead of the deprecated

@@ -51,7 +51,9 @@ The build lives in the root `alienfile` (Alien::Build). `dist.ini` only says
 - **share** — no system gettext (or `ALIEN_INSTALL_TYPE=share`): the newest
   `gettext-<version>.tar.gz` listed at `https://ftp.gnu.org/gnu/gettext/` is downloaded
   over https, then `configure --disable-shared && make && make install` (static internal
-  libraries, so the tools run without a library search path). The last build command
+  libraries, so the tools run without a library search path; `--enable-silent-rules`
+  keeps make's output short enough that a failing step stays within the 1000K a
+  smoker report keeps). The last build command
   fails loudly if any tool in `@bins` was not built. gettext's `po/` Makefiles use
   `VAR != command`: the default make stays where it reads that (GNU make, BSD makes);
   otherwise (Solaris make) the `Build::Make` plugin switches to GNU make — a `gmake` on
