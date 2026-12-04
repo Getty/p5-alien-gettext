@@ -11,6 +11,7 @@ on 'build' => sub {
 };
 
 on 'test' => sub {
+  requires 'Capture::Tiny';
   requires 'Path::Tiny';
   requires 'Test::Alien';
   requires 'Test::Alien::Build';

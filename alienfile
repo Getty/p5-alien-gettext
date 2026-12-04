@@ -1,6 +1,6 @@
 use alienfile;
 use Capture::Tiny qw( capture );
-use Path::Tiny qw( tempdir );
+use Path::Tiny qw( path tempdir );
 
 # Alien::gettext build recipe (Alien::Build path).
 #
@@ -52,13 +52,25 @@ share {
       __PACKAGE__->meta->interpolator->interpolate('%{make}'),
     );
 
+  # gettext-tools needs an iconv: its bundled libxml includes <iconv.h>
+  # unconditionally. OpenBSD's base system has none; the libiconv package
+  # installs it under /usr/local, where configure does not look by itself
+  # (OpenBSD's own gettext port passes the same option).
+  my $iconv = $^O eq 'openbsd' ? ' --with-libiconv-prefix=/usr/local' : '';
+
   # Static internal libraries: the tools link libgettextsrc / libgettextlib,
   # and a shared build leaves them outside any runtime search path.
   plugin 'Build::Autoconf';
   build [
     '%{configure} --disable-shared --enable-static --disable-java'
       . ' --disable-csharp --disable-openmp --without-emacs --without-git'
-      . ' --without-cvs --disable-nls',
+      . ' --without-cvs --disable-nls' . $iconv,
+    # Without an iconv, make would fail deep in gettext-tools; say why now.
+    sub {
+      path('gettext-tools/config.h')->slurp =~ /^#define HAVE_ICONV 1$/m
+        or die "gettext-tools needs an iconv and configure found none:"
+          . " install GNU libiconv\n";
+    },
     '%{make}',
     '%{make} install',
     # Fail loudly if the build did not produce the promised tool set.

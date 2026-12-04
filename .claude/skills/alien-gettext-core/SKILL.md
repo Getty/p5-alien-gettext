@@ -55,7 +55,12 @@ The build lives in the root `alienfile` (Alien::Build). `dist.ini` only says
   fails loudly if any tool in `@bins` was not built. gettext's `po/` Makefiles use
   `VAR != command`: the default make stays where it reads that (GNU make, BSD makes);
   otherwise (Solaris make) the `Build::Make` plugin switches to GNU make — a `gmake` on
-  `PATH`, else `Alien::gmake`. `t/make.t` pins that choice with fake makes. The tools
+  `PATH`, else `Alien::gmake`. `t/make.t` pins that choice with fake makes.
+  gettext-tools needs an iconv (its bundled libxml includes `<iconv.h>`
+  unconditionally): on OpenBSD configure gets `--with-libiconv-prefix=/usr/local`
+  (base has no iconv, the libiconv package lives there), and right after configure the
+  build stops with the reason if `gettext-tools/config.h` lacks `HAVE_ICONV`;
+  `t/iconv.t` runs the build steps against a fake source tree to pin both. The tools
   land in the share dir's `bin/`, which is what `bin_dir` returns.
 
 **The share build needs the network** — no bundled tarball. No version is pinned and
