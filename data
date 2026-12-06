@@ -1,0 +1,24 @@
+---
+class: standard
+created: 2026-12-06T05:05:52Z
+id: 12
+priority: medium
+status: backlog
+tags:
+- windows
+- build
+title: 'Windows: share build of gettext fails under Strawberry Perl (MSYS)'
+updated: 2026-12-06T05:05:52Z
+---
+
+Finding: on MSWin32 (Strawberry Perl) the probe finds no msgfmt (Strawberry ships libintl-8.dll, no gettext tools), so the share build compiles gettext-1.0 with Alien::MSYS (MSYS 1.0 from mingw-get) and the Strawberry gcc. That build does not get through:
+
+- CPAN Testers, 0.003 on 5.42.0 and 5.42.3 (MSWin32-x64-multi-thread): grade UNKNOWN. make stops in gettext-tools/gnulib-lib, uninorm/nfc.c: "initializer element is not constant" after "redeclared without dllimport attribute".
+- Pre-release smoke on Windows (Strawberry 5.42.3.1), current main: make stops in libtextstyle/lib (config.h, "rm: command not found", "./libxml/parserInternals.c: No such file or directory"), then the job hangs until the 4 h timeout. 5.14 is DEPFAIL (dependency floor).
+
+Options:
+a) Windows share build takes prebuilt static gettext tools for Windows (e.g. the gettext-iconv-windows release zips) instead of compiling; bin_dir then holds msgfmt.exe and friends.
+b) Declare Windows unsupported for now: configure says "OS unsupported" on MSWin32, smokers report NA.
+c) Leave it: real smokers keep reporting UNKNOWN, the pre-release smoke keeps timing out.
+
+Waiting for the maintainer to pick one. Done when Windows smokers report PASS (a) or NA (b).
