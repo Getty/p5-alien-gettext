@@ -58,15 +58,20 @@ sub run_in_tmp {
 }
 
 SKIP: {
-  skip 'no generated Makefile.PL here (run through dzil test to cover it)', 4
+  skip 'no generated Makefile.PL here (run through dzil test to cover it)', 5
     unless -f 'Makefile.PL';
   my $mkpl = Cwd::abs_path( 'Makefile.PL' );
-  my ( $out, $rc ) = run_in_tmp(
+  # The installer has already run Makefile.PL here, so a Makefile may exist:
+  # the faked run must leave it exactly as it was (not written, not touched).
+  my $before = -e 'Makefile' ? ( stat 'Makefile' )[9] : undef;
+  my ( $out, $rc, $files ) = run_in_tmp(
     "BEGIN { \$^O = 'MSWin32' }\ndo q{$mkpl}; print \"reached\\n\";\n" );
   like( $out, qr/OS unsupported/, 'Makefile.PL on MSWin32 says OS unsupported' );
   unlike( $out, qr/reached/, 'Makefile.PL on MSWin32 ends before writing a Makefile' );
   is( $rc, 0, 'Makefile.PL on MSWin32 exits 0' );
-  ok( !-e 'Makefile', 'Makefile.PL on MSWin32 wrote no Makefile in the dist' );
+  is_deeply( $files, [], 'Makefile.PL on MSWin32 writes no file in its working directory' );
+  my $after = -e 'Makefile' ? ( stat 'Makefile' )[9] : undef;
+  is( $after, $before, 'Makefile.PL on MSWin32 wrote no Makefile in the dist' );
 }
 
 done_testing;
