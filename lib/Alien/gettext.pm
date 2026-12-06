@@ -25,6 +25,13 @@ and build it from source.
 The gettext utilities include C<msgfmt>, C<msgmerge>, C<xgettext>, and other
 tools for working with translation files.
 
+=head1 PLATFORMS
+
+Linux, the BSDs, macOS, Solaris and Cygwin. Native Windows (C<MSWin32>, for
+example Strawberry Perl) is not supported for now: Strawberry ships no gettext
+tools and building them there does not work. C<Makefile.PL> reports
+C<OS unsupported> on it and writes no Makefile.
+
 =head1 METHODS
 
 This module inherits all methods from L<Alien::Base>.

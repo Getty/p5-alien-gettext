@@ -1,6 +1,10 @@
 Revision history for Alien-gettext
 
 {{$NEXT}}
+    - Windows is not supported for now: on native Windows (MSWin32)
+      Makefile.PL reports "OS unsupported" and writes no Makefile, so CPAN
+      testers grade it NA instead of a failing or hanging share build.
+      Cygwin is unaffected.
     - The alienfile parses on perl 5.8 again, so installs on perl 5.8 no
       longer stop in Makefile.PL.
     - The share build now works on Solaris and other systems whose make

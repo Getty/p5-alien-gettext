@@ -5,11 +5,11 @@ use Test::More;
 use File::Find ();
 
 # The dist declares no minimum perl, so smokers build it on perl 5.8. The
-# alienfile and every file under t/ and lib/ must stay free of syntax that
+# alienfile, the Makefile.PL header in dist.ini and every file under t/ and lib/ must stay free of syntax that
 # only perl 5.10 knows: perl 5.8 reads "//" as an empty pattern and fails
 # far from the cause.
 
-my @files = ( 'alienfile' );
+my @files = ( 'alienfile', 'dist.ini' );
 File::Find::find( sub { push @files, $File::Find::name if /\.(?:pm|t)\z/ },
   't', 'lib' );
 
@@ -20,6 +20,11 @@ sub code_of {
   open my $fh, '<', $file or die "$file: $!";
   my ( $code, $pod ) = ( '', 0 );
   while ( <$fh> ) {
+    # dist.ini: only the Makefile.PL header (perl code) is checked
+    if ( $file eq 'dist.ini' ) {
+      $code .= "$1\n" if /^header\s*=\s?(.*)$/;
+      next;
+    }
     $pod = /^=(?!cut\b)[a-z]/ ? 1 : /^=cut\b/ ? 0 : $pod;
     next if $pod || /^=cut\b/ || /^\s*#/;
     s/'(?:[^'\\]|\\.)*'/''/g;
