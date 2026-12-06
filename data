@@ -1,0 +1,21 @@
+---
+class: standard
+completed: 2026-12-06T21:51:57Z
+created: 2026-12-06T21:50:58Z
+id: 13
+priority: high
+started: 2026-12-06T21:51:57Z
+status: done
+tags:
+- test
+- smoke
+title: 't/windows.t fails in an unpacked dist: Makefile from configure counts as written
+  by the guard'
+updated: 2026-12-06T21:51:57Z
+---
+
+The smoke (cpanm on the built tarball, perl 5.8 and 5.40) fails t/windows.t test 13, "Makefile.PL on MSWin32 wrote no Makefile in the dist": cpanm ran Makefile.PL before the tests, so a Makefile exists in the dist directory whatever the faked MSWin32 run does.
+
+Done when the faked run is checked by what it writes (no file in its own working directory) and the dist Makefile is left exactly as it was (same mtime, or still absent), as Net-Async-MCP-Run t/90-windows.t does.
+
+2026-12-06 21:51 Fixed in 62be51a (hub): old test red in a dist after perl Makefile.PL, new one green.
