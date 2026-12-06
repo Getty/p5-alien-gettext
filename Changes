@@ -1,6 +1,7 @@
 Revision history for Alien-gettext
 
 {{$NEXT}}
+    - Requires parent, which the modules use; perl ships it from 5.10.1 on.
     - Windows is not supported for now: on native Windows (MSWin32)
       Makefile.PL reports "OS unsupported" and writes no Makefile, so CPAN
       testers grade it NA instead of a failing or hanging share build.

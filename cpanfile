@@ -1,4 +1,5 @@
 requires 'Alien::Base', '0.038';
+requires 'parent';
 
 on 'configure' => sub {
   requires 'Alien::Build', '1.00';
