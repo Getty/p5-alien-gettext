@@ -45,13 +45,27 @@ share {
 
   # gettext >= 0.24 writes its po/ Makefiles with the POSIX "VAR != command"
   # assignment (its NEWS: GNU make is needed on macOS, Solaris and AIX). GNU
-  # make and the BSD makes read it; Solaris make stops with "Badly formed
-  # macro assignment". Keep the default make where it reads that, otherwise
-  # build with GNU make: a gmake on PATH, else Alien::gmake.
-  plugin 'Build::Make' => 'gmake'
-    unless make_reads_shell_assignment(
-      __PACKAGE__->meta->interpolator->interpolate('%{make}'),
-    );
+  # make 4.0+ and the BSD makes read it; GNU Make 3.81 (macOS /usr/bin/make)
+  # calls itself GNU Make but does not, and Solaris make stops with "Badly
+  # formed macro assignment". Keep the default make where it reads that,
+  # otherwise take the first of gmake, make, mingw32-make that does, else
+  # use Alien::gmake. Each candidate is tried on the assignment itself, never
+  # judged by its name or --version banner. Alien::gmake takes any "GNU Make"
+  # on PATH as installed, so it may still hand back 3.81: the first build
+  # step runs the chosen make on the assignment and stops before configure.
+  my $default_make = __PACKAGE__->meta->interpolator->interpolate('%{make}');
+  unless (make_reads_shell_assignment($default_make)) {
+    my ($found) = grep { make_reads_shell_assignment($_) }
+      qw( gmake make mingw32-make );
+    if (defined $found) {
+      meta->interpolator->replace_helper( make => sub { $found } );
+    }
+    else {
+      meta->add_requires( share => 'Alien::gmake' => '0.20' );
+      meta->interpolator->replace_helper(
+        make => sub { require Alien::gmake; Alien::gmake->exe } );
+    }
+  }
 
   # gettext-tools needs an iconv: its bundled libxml includes <iconv.h>
   # unconditionally. OpenBSD's base system has none; the libiconv package
@@ -66,6 +80,11 @@ share {
   # build log (smoker reports keep the first 1000K only).
   plugin 'Build::Autoconf';
   build [
+    sub {
+      my ($build) = @_;
+      die_unless_make_reads_shell_assignment(
+        $build->meta->interpolator->interpolate('%{make}') );
+    },
     '%{configure} --disable-shared --enable-static --disable-java'
       . ' --disable-csharp --disable-openmp --without-emacs --without-git'
       . ' --without-cvs --disable-nls --enable-silent-rules' . $iconv,
@@ -83,6 +102,17 @@ share {
   ];
 
 };
+
+# Stop with the make's own version line when it cannot read gettext's Makefiles.
+sub die_unless_make_reads_shell_assignment {
+  my ( $make ) = @_;
+  return if make_reads_shell_assignment($make);
+  my ( $out ) = capture { system $make, '--version' };
+  my ( $version ) = split /\n/, $out // '';
+  die "gettext >= 0.24 needs a make that reads 'VAR != cmd'; found "
+    . ( $version || "$make (no version output)" )
+    . "; install GNU make 4 or newer as gmake\n";
+}
 
 # True when $make runs a makefile that sets a variable with "VAR != command".
 sub make_reads_shell_assignment {

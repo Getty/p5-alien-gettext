@@ -42,6 +42,17 @@ esac
 exit 0
 SH
 
+# GNU Make 3.81 (macOS /usr/bin/make): calls itself GNU Make, but reads
+# "PROBE != echo yes" as a variable named "PROBE !", so the probe fails.
+my $gnu381_make = <<'SH';
+#!/bin/sh
+case "$1" in
+  --version) echo 'GNU Make 3.81'; exit 0;;
+esac
+echo 'test "" = yes' >&2
+exit 2
+SH
+
 # Load the alienfile with nothing on PATH but the given fake makes.
 sub load_with_makes {
   my ( %makes ) = @_;
@@ -70,6 +81,37 @@ subtest 'BSD make reads gettext Makefiles: keeps the native make' => sub {
   my $build = load_with_makes( make => $bsd_make, gmake => $gnu_make );
   is $build->meta->interpolator->interpolate('%{make}'), 'make', 'make helper stays make';
   ok !exists $build->requires('share')->{'Alien::gmake'}, 'no Alien::gmake needed';
+};
+
+subtest 'GNU Make 3.81 only: needs Alien::gmake, not the old make' => sub {
+  my $build = load_with_makes( make => $gnu381_make );
+  ok exists $build->requires('share')->{'Alien::gmake'}, 'share build requires Alien::gmake';
+};
+
+subtest 'GNU Make 3.81 as make, newer gmake on PATH: builds with gmake' => sub {
+  my $build = load_with_makes( make => $gnu381_make, gmake => $gnu_make );
+  is $build->meta->interpolator->interpolate('%{make}'), 'gmake', 'make helper is gmake';
+  ok !exists $build->requires('share')->{'Alien::gmake'}, 'no Alien::gmake needed';
+};
+
+subtest 'Alien::gmake hands back make 3.81: build stops before configure' => sub {
+  my $bin = tempdir;
+  $bin->child('make')->spew($gnu381_make);
+  $bin->child('make')->chmod(0755);
+  my $lib = tempdir;
+  $lib->child('Alien')->mkpath;
+  $lib->child('Alien', 'gmake.pm')->spew(
+    "package Alien::gmake; sub exe { '$bin/make' } 1;\n");
+  local @INC = ( "$lib", @INC );
+  my $build = load_with_makes( make => $gnu381_make );
+  ok exists $build->requires('share')->{'Alien::gmake'}, 'falls back to Alien::gmake';
+  my ($guard) = @{ $build->meta->{hook}{build} }[0];
+  my $err = do {
+    local $@;
+    eval { $guard->execute($build) };
+    $@;
+  };
+  like $err, qr/needs a make that reads 'VAR != cmd'; found GNU Make 3\.81;/, 'names the make version';
 };
 
 done_testing;

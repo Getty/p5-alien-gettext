@@ -10,6 +10,9 @@ Revision history for Alien-gettext
       longer stop in Makefile.PL.
     - The share build now works on Solaris and other systems whose make
       cannot read gettext's Makefiles, by using GNU make there.
+    - The share build no longer runs GNU Make 3.81 (macOS /usr/bin/make),
+      which cannot read those Makefiles either: it takes a make that can, or
+      stops before configure and names the make version it found.
     - The share build now works on OpenBSD by finding GNU libiconv there,
       and reports a missing iconv up front instead of failing in make.
     - The share build prints far less output, so a build failure is no
