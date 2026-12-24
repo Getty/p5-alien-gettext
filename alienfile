@@ -108,7 +108,7 @@ sub die_unless_make_reads_shell_assignment {
   my ( $make ) = @_;
   return if make_reads_shell_assignment($make);
   my ( $out ) = capture { system $make, '--version' };
-  my ( $version ) = split /\n/, $out // '';
+  my ( $version ) = split /\n/, defined $out ? $out : '';
   die "gettext >= 0.24 needs a make that reads 'VAR != cmd'; found "
     . ( $version || "$make (no version output)" )
     . "; install GNU make 4 or newer as gmake\n";

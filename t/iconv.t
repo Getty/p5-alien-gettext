@@ -30,7 +30,7 @@ sub share_build {
   my $bin = tempdir;
   my $calls = $bin->child('make.calls');
   my $make = $bin->child('make');
-  $make->spew(qq{#!/bin/sh\necho "make \$*" >> "$calls"\nexit 0\n});
+  $make->spew(qq{#!/bin/sh\n[ "\$1" = -f ] && exit 0\necho "make \$*" >> "$calls"\nexit 0\n});
   $make->chmod(0755);
   local $ENV{PATH} = "$bin:$ENV{PATH}";
 
