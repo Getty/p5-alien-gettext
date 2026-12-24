@@ -1,0 +1,15 @@
+---
+class: standard
+completed: 2026-12-24T04:01:23Z
+created: 2026-12-24T03:08:10Z
+id: 14
+priority: high
+started: 2026-12-24T04:01:23Z
+status: done
+title: 'Share build: Configure dies on perl 5.8, t/iconv.t counts the make probe'
+updated: 2026-12-24T04:01:23Z
+---
+
+Release blocker. alienfile uses the defined-or operator, so Configure fails on perl 5.8 (t/perl58.t red). t/iconv.t: the fake make logs the probe call "make -f probe.mk all" as a build step.
+
+alienfile: defined-or replaced; t/iconv.t fake make ignores the -f probe. dzil test (share build) 107 ok, bin/smoke 5.8 and 5.44 PASS. Uncommitted.
