@@ -1,0 +1,15 @@
+---
+class: standard
+completed: 2026-12-24T17:38:04Z
+created: 2026-12-24T09:24:08Z
+id: 15
+priority: low
+started: 2026-12-24T15:51:27Z
+status: done
+title: Guard runtime_prop in bin_dir and exe, one list of tools
+updated: 2026-12-24T17:38:04Z
+---
+
+bin_dir and exe die with a plain perl error when the module is loaded without its share directory (runtime_prop undef). The list of the 11 tools stands in lib/Alien/gettext.pm, the alienfile and t/probe.t; a test should compare them. Work on top of the branch that adds system-bin/.
+
+Branch nacht-2026-12-24, uncommitted: guard + t/tools.t. Forced share dzil test PASS (131); system path not runnable on reuben.
