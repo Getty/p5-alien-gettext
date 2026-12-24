@@ -1,0 +1,22 @@
+---
+class: standard
+completed: 2026-12-24T09:23:55Z
+created: 2026-12-04T10:45:31Z
+id: 9
+priority: low
+started: 2026-12-24T08:59:41Z
+status: done
+tags:
+- probe
+- solaris
+title: 'Probe: take GNU gettext installed as gmsgfmt (Solaris, OmniOS)'
+updated: 2026-12-24T09:23:55Z
+---
+
+Solaris and OmniOS ship GNU gettext as gmsgfmt and /usr/gnu/bin/xgettext. The system probe runs only "msgfmt" from PATH, so those systems always take the share build, which is the slow path and the one that needs GNU make.
+
+Done: the probe also finds GNU gettext under the g-prefixed names or /usr/gnu/bin, checks it is GNU gettext of a usable version, and Alien::gettext reports those tool names; covered by a test with fake tools on PATH.
+
+Implemented, uncommitted in worktree .claude/worktrees/nacht (branch nacht-2026-12-24). Probe: GNU msgfmt on PATH unchanged; else one directory with all 11 tools in one version (PATH, /usr/gnu/bin), else g-prefixed names via shims in the dist bin dir; new method exe. t/probe.t; t/ green on a system install with fake and real tools. Share build and a real Solaris not run.
+
+Rework after review: every system install outside step 1 now uses shims in the dist's system-bin/ (no system directory as bin_dir), shims are ignored by the probe, exe croaks outside the 11 tools. Still uncommitted in the worktree.
