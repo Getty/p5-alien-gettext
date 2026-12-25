@@ -1,0 +1,15 @@
+---
+class: standard
+completed: 2026-12-25T03:24:13Z
+created: 2026-12-25T02:39:13Z
+id: 17
+priority: low
+started: 2026-12-25T02:41:41Z
+status: done
+title: 'cpanfile: prerequisites of a share build from the checkout'
+updated: 2026-12-25T03:24:13Z
+---
+
+Alien::Build adds the prerequisites of the share phase to MYMETA; `cpanm --installdeps .` in a checkout reads the cpanfile and leaves them out. Missing there: URI, URI::Escape, HTTP::Tiny 0.044, Sort::Versions, and, depending on the downloader and decoder the host selects, IO::Socket::SSL 1.56, Net::SSLeay 1.49, Mozilla::CA, Mojo::DOM58 1.00. The release is fine. Alien-Tree-Sitter declares URI under `on build`.
+
+Branch nacht-2026-12-24, uncommitted: cpanfile declares HTTP::Tiny 0.044, Sort::Versions and URI under build, README Development note on the TLS modules and Mojo::DOM58, Changes entry. Forced share build + make test: PASS.
