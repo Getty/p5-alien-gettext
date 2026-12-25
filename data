@@ -1,0 +1,15 @@
+---
+class: standard
+completed: 2026-12-25T02:39:07Z
+created: 2026-12-24T17:38:10Z
+id: 16
+priority: low
+started: 2026-12-25T02:34:51Z
+status: done
+title: 'alien-gettext-core: describe bin_dir and exe as they are now'
+updated: 2026-12-25T02:39:07Z
+---
+
+The skill alien-gettext-core calls the module "logic-free" and says bin_dir is empty for a system install. Both changed on the branch that adds system-bin/. Correct the skill together with that branch.
+
+Updated in the worktree of branch nacht-2026-12-24, uncommitted: skill alien-gettext-core (bin_dir/exe table, make helper), worker agent brief, README, comment in t/bin.t. POD was already current. No Changes entry. prove -l: all pass except load.t/bin.t, which need a built share dir (not run here).
