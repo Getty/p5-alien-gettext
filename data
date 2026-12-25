@@ -1,0 +1,20 @@
+{"action":"move","agent":"alien-gettext-worker","detail":"in-progress","task_id":9,"ts":"2026-12-24T08:59:41Z"}
+{"action":"move","agent":"alien-gettext-worker","detail":"in-progress","task_id":10,"ts":"2026-12-24T08:59:46Z"}
+{"action":"handoff","agent":"alien-gettext-worker","detail":"review","task_id":9,"ts":"2026-12-24T09:06:57Z"}
+{"action":"handoff","agent":"alien-gettext-worker","detail":"review","task_id":10,"ts":"2026-12-24T09:07:03Z"}
+{"action":"edit","agent":"alien-gettext-worker","detail":"review","task_id":9,"ts":"2026-12-24T09:19:09Z"}
+{"action":"edit","agent":"Torsten Raudssus","detail":"review","task_id":9,"ts":"2026-12-24T09:19:15Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":9,"ts":"2026-12-24T09:23:55Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":10,"ts":"2026-12-24T09:24:02Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":15,"ts":"2026-12-24T09:24:08Z"}
+{"action":"move","agent":"worker-kleinkarten-2","detail":"in-progress","task_id":15,"ts":"2026-12-24T15:51:27Z"}
+{"action":"handoff","agent":"worker-kleinkarten-2","detail":"review","task_id":15,"ts":"2026-12-24T16:38:28Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":15,"ts":"2026-12-24T17:38:04Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":16,"ts":"2026-12-24T17:38:10Z"}
+{"action":"move","agent":"fleet-gettext-k16","detail":"in-progress","task_id":16,"ts":"2026-12-25T02:34:51Z"}
+{"action":"handoff","agent":"fleet-gettext-k16","detail":"review","task_id":16,"ts":"2026-12-25T02:35:56Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":16,"ts":"2026-12-25T02:39:07Z"}
+{"action":"create","agent":"Torsten Raudssus","detail":"backlog","task_id":17,"ts":"2026-12-25T02:39:13Z"}
+{"action":"move","agent":"nacht-alien-gettext","detail":"in-progress","task_id":17,"ts":"2026-12-25T02:41:41Z"}
+{"action":"handoff","agent":"nacht-alien-gettext","detail":"review","task_id":17,"ts":"2026-12-25T03:23:27Z"}
+{"action":"move","agent":"Torsten Raudssus","detail":"done","task_id":17,"ts":"2026-12-25T03:24:14Z"}
